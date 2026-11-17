@@ -2,7 +2,17 @@
 <html>
 
 <body>
+
 	<script type='text/javascript'>
+		window.addEventListener("onEmbeddedMessagingReady", () => {
+			console.log("Received the onEmbeddedMessagingReady event.");
+
+			// Send your identity token to Salesforce
+			embeddedservice_bootstrap.userVerificationAPI.setIdentityToken({
+				identityTokenType: "JWT",
+				identityToken: customer_signed_jwt,
+			});
+		});
 		function initEmbeddedMessaging() {
 			try {
 				embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
@@ -22,7 +32,8 @@
 	</script>
 	<script type='text/javascript'
 		src='https://trailsignup-3746ecf69e4544.my.site.com/ESWMIAWUnAuth1778570142265/assets/js/bootstrap.min.js'
-		onload='initEmbeddedMessaging()'></script>
+		onload='initEmbeddedMessaging()'>
+	</script>
 
 	<!-- ↓↓↓ ADD THIS IMMEDIATELY AFTER ↓↓↓ -->
 	<script>
